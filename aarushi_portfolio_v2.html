@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarushi Bajpai — PM & Growth Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #020609;
+  --bg2: #060d12;
+  --bg3: #0a1520;
+  --surface: rgba(0,210,255,0.03);
+  --surface2: rgba(0,210,255,0.06);
+  --cyan: #00d2ff;
+  --cyan-dim: rgba(0,210,255,0.15);
+  --cyan-glow: rgba(0,210,255,0.4);
+  --magenta: #ff2d78;
+  --mag-dim: rgba(255,45,120,0.12);
+  --gold: #f0c040;
+  --white: #e8f4f8;
+  --muted: rgba(232,244,248,0.4);
+  --muted2: rgba(232,244,248,0.15);
+  --border: rgba(0,210,255,0.12);
+  --border2: rgba(0,210,255,0.25);
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+#cur { position:fixed;width:8px;height:8px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s; }
+#cur-ring { position:fixed;width:36px;height:36px;border:1px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease-out; }
+#cur-ring.big { width:56px;height:56px;border-color:var(--magenta); }
+
+/* ── SCANLINES overlay ── */
+body::before {
+  content:'';position:fixed;inset:0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,210,255,0.015) 2px, rgba(0,210,255,0.015) 4px);
+  pointer-events:none;z-index:1000;
+}
+
+/* ── NOISE grain ── */
+body::after {
+  content:'';position:fixed;inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;opacity:0.5;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed;top:0;left:0;right:0;
+  padding:22px 52px;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:500;
+  background: linear-gradient(to bottom, rgba(2,6,9,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(2px);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size:13px;font-weight:700;
+  letter-spacing:0.18em;color:var(--cyan);
+  text-decoration:none;
+  text-shadow: 0 0 20px var(--cyan-glow);
+}
+.nav-links { display:flex;gap:40px;align-items:center; }
+.nav-links a {
+  font-family:var(--font-mono);font-size:11px;font-weight:400;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);
+  transition:color .2s;
+  position:relative;
+}
+.nav-links a::before { content:attr(data-num);color:var(--cyan);margin-right:6px;opacity:0.7; }
+.nav-links a:hover { color:var(--white); }
+.nav-status {
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:0.1em;
+}
+.status-dot { width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse-dot 2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{box-shadow:0 0 0 0 var(--cyan-glow)} 50%{box-shadow:0 0 0 5px transparent} }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  padding:0 52px;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+
+/* Animated grid background */
+.hero-grid {
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,210,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,210,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 60% 50%, black 30%, transparent 100%);
+  animation: grid-move 20s linear infinite;
+}
+@keyframes grid-move { from{background-position:0 0} to{background-position:0 60px} }
+
+/* Glow orbs */
+.orb {
+  position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;
+}
+.orb-1 { width:500px;height:500px;background:radial-gradient(circle,rgba(0,210,255,0.12),transparent);top:-100px;right:0; }
+.orb-2 { width:400px;height:400px;background:radial-gradient(circle,rgba(255,45,120,0.08),transparent);bottom:0;right:200px; }
+.orb-3 { width:300px;height:300px;background:radial-gradient(circle,rgba(240,192,64,0.06),transparent);top:30%;left:40%; }
+
+.hero-inner { position:relative;z-index:2;max-width:1200px;width:100%; }
+
+.hero-tag {
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--font-mono);font-size:11px;
+  letter-spacing:0.14em;color:var(--cyan);
+  margin-bottom:36px;
+}
+.hero-tag::before { content:'['; opacity:0.5; }
+.hero-tag::after { content:']'; opacity:0.5; }
+.hero-tag-dot { width:5px;height:5px;background:var(--cyan);border-radius:50%; }
+
+.hero-name {
+  font-family:var(--font-display);
+  font-size:clamp(52px,8vw,110px);
+  font-weight:900;
+  line-height:0.92;
+  letter-spacing:-0.02em;
+  margin-bottom:24px;
+}
+.hero-name .line2 {
+  -webkit-text-stroke:1.5px var(--cyan);
+  color:transparent;
+  display:block;
+  text-shadow: 0 0 40px var(--cyan-glow);
+}
+.hero-name .line1 { display:block;color:var(--white); }
+
+.hero-title {
+  font-family:var(--font-mono);
+  font-size:14px;font-weight:300;
+  letter-spacing:0.08em;color:var(--cyan);
+  margin-bottom:40px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-title::before { content:'//'; opacity:0.4; }
+
+.hero-desc {
+  font-size:17px;font-weight:300;
+  line-height:1.8;color:var(--muted);
+  max-width:520px;margin-bottom:56px;
+}
+
+.hero-btns { display:flex;gap:16px;flex-wrap:wrap; }
+.btn-primary {
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:16px 36px;text-decoration:none;
+  background:var(--cyan);color:var(--bg);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  transition:all .3s;position:relative;
+}
+.btn-primary:hover { background:var(--white);box-shadow:0 0 30px var(--cyan-glow); transform:translateY(-2px); }
+.btn-secondary {
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:15px 36px;text-decoration:none;color:var(--cyan);
+  border:1px solid var(--border2);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  transition:all .3s;background:transparent;
+}
+.btn-secondary:hover { border-color:var(--cyan);background:var(--cyan-dim);transform:translateY(-2px); }
+
+/* Right panel HUD */
+.hero-hud {
+  position:absolute;right:52px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:16px;
+  width:240px;
+}
+.hud-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:20px 22px;
+  position:relative;overflow:hidden;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
+  transition:border-color .3s,background .3s;
+}
+.hud-card:hover { border-color:var(--border2);background:var(--surface2); }
+.hud-card::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:0.5;
+}
+.hud-label {
+  font-family:var(--font-mono);font-size:9px;letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--cyan);opacity:0.7;margin-bottom:8px;
+}
+.hud-value {
+  font-family:var(--font-display);font-size:28px;font-weight:700;
+  color:var(--white);line-height:1;margin-bottom:4px;
+}
+.hud-value span { color:var(--cyan); }
+.hud-sub { font-size:11px;color:var(--muted);font-weight:300; }
+.hud-card:nth-child(2) .hud-value span { color:var(--magenta); }
+.hud-card:nth-child(3) .hud-value span { color:var(--gold); }
+
+/* ── TERMINAL STRIP ── */
+.terminal-strip {
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:18px 52px;
+  display:flex;align-items:center;gap:24px;overflow:hidden;
+}
+.term-prompt {
+  font-family:var(--font-mono);font-size:12px;color:var(--cyan);
+  flex-shrink:0;display:flex;align-items:center;gap:8px;
+}
+.term-prompt::before { content:'>';color:var(--magenta); }
+.term-scroll {
+  flex:1;overflow:hidden;position:relative;
+}
+.term-text {
+  font-family:var(--font-mono);font-size:12px;color:var(--muted);
+  white-space:nowrap;
+  animation:term-scroll 22s linear infinite;
+  display:inline-block;
+}
+@keyframes term-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.term-cursor {
+  display:inline-block;width:8px;height:13px;background:var(--cyan);
+  margin-left:4px;vertical-align:middle;
+  animation:blink .8s step-end infinite;
+}
+@keyframes blink { 50%{opacity:0} }
+
+/* ── SECTIONS ── */
+section { padding:120px 52px; }
+
+.s-label {
+  font-family:var(--font-mono);font-size:10px;font-weight:500;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:12px;
+  display:flex;align-items:center;gap:12px;
+}
+.s-label span { opacity:0.5; }
+
+.s-title {
+  font-family:var(--font-display);
+  font-size:clamp(32px,4vw,54px);font-weight:700;
+  letter-spacing:-0.02em;line-height:1.1;
+  margin-bottom:72px;
+  color:var(--white);
+}
+.s-title em { font-style:normal;color:transparent;-webkit-text-stroke:1px var(--cyan); }
+
+/* ── ABOUT ── */
+.about-section { background:var(--bg2);position:relative;overflow:hidden; }
+.about-section::before {
+  content:'';position:absolute;left:-200px;top:-200px;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(0,210,255,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.about-grid { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start; }
+.about-quote {
+  font-family:var(--font-display);
+  font-size:clamp(22px,2.8vw,34px);font-weight:400;
+  line-height:1.4;letter-spacing:-0.01em;
+  color:var(--white);
+  position:relative;padding-left:28px;
+}
+.about-quote::before {
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;
+  background:linear-gradient(to bottom,var(--cyan),var(--magenta));
+}
+.about-quote em { font-style:normal;color:var(--cyan); }
+.about-body p {
+  font-size:16px;font-weight:300;line-height:1.9;
+  color:var(--muted);margin-bottom:24px;
+}
+.chip-row { display:flex;flex-wrap:wrap;gap:10px;margin-top:36px; }
+.chip {
+  font-family:var(--font-mono);font-size:10px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:7px 16px;
+  border:1px solid var(--border);
+  color:var(--cyan);background:var(--cyan-dim);
+  clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));
+  transition:all .2s;
+}
+.chip:hover { border-color:var(--cyan);background:rgba(0,210,255,0.2); }
+
+/* ── EXPERIENCE ── */
+.exp-list { display:flex;flex-direction:column;gap:0; }
+.exp-row {
+  display:grid;grid-template-columns:80px 1fr;gap:40px;
+  padding:52px 0;
+  border-top:1px solid var(--border);
+  position:relative;
+}
+.exp-row:last-child { border-bottom:1px solid var(--border); }
+.exp-row::before {
+  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
+  background:linear-gradient(to bottom,var(--cyan-dim),transparent);
+  transition:width .4s ease;
+}
+.exp-row:hover::before { width:100%; }
+
+.exp-num {
+  font-family:var(--font-display);font-size:11px;font-weight:700;
+  color:var(--cyan);letter-spacing:0.1em;opacity:0.6;
+  padding-top:6px;
+}
+.exp-content {}
+.exp-header {
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:6px;
+  flex-wrap:wrap;gap:12px;
+}
+.exp-co {
+  font-family:var(--font-display);font-size:22px;font-weight:700;
+  letter-spacing:-0.01em;color:var(--white);
+}
+.exp-period {
+  font-family:var(--font-mono);font-size:11px;
+  color:var(--magenta);letter-spacing:0.08em;
+  padding:5px 12px;border:1px solid rgba(255,45,120,0.25);
+  background:rgba(255,45,120,0.06);
+  clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%);
+}
+.exp-role-title {
+  font-family:var(--font-mono);font-size:12px;color:var(--muted);
+  letter-spacing:0.06em;margin-bottom:28px;
+}
+.exp-pts { list-style:none; }
+.exp-pts li {
+  font-size:15px;font-weight:300;line-height:1.8;
+  color:rgba(232,244,248,0.65);
+  padding:6px 0 6px 24px;position:relative;
+}
+.exp-pts li::before {
+  content:'';position:absolute;left:0;top:50%;
+  transform:translateY(-50%);
+  width:10px;height:1px;background:var(--cyan);opacity:0.6;
+}
+.exp-tags { display:flex;flex-wrap:wrap;gap:8px;margin-top:24px; }
+.exp-tag-pill {
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;
+  text-transform:uppercase;padding:5px 14px;
+  border:1px solid var(--border);color:var(--muted);
+  transition:all .2s;
+}
+.exp-tag-pill:hover { border-color:var(--cyan);color:var(--cyan); }
+
+/* ── SKILLS ── */
+.skills-section { background:var(--bg2); }
+.skills-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1px; background:var(--border); }
+.skill-panel {
+  background:var(--bg2);
+  padding:44px 40px;
+  position:relative;overflow:hidden;
+  transition:background .3s;
+}
+.skill-panel:hover { background:var(--bg3); }
+.skill-panel::after {
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  transform:scaleX(0);transition:transform .4s;
+}
+.skill-panel:hover::after { transform:scaleX(1); }
+.skill-icon {
+  font-family:var(--font-display);font-size:28px;font-weight:900;
+  color:var(--cyan);margin-bottom:24px;display:block;
+  opacity:0.7;
+}
+.skill-head {
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;
+  color:var(--white);margin-bottom:24px;
+  line-height:1.4;
+}
+.skill-items { list-style:none; }
+.skill-items li {
+  font-family:var(--font-mono);font-size:12px;font-weight:300;
+  color:var(--muted);padding:10px 0;
+  border-bottom:1px solid var(--border);
+  transition:color .2s;display:flex;align-items:center;gap:10px;
+}
+.skill-items li::before { content:'>';color:var(--cyan);font-size:10px; }
+.skill-items li:hover { color:var(--white); }
+.skill-items li:last-child { border-bottom:none; }
+
+/* ── EDUCATION ── */
+.edu-section { padding:100px 52px; }
+.edu-grid { display:grid;grid-template-columns:1fr 1fr;gap:24px; }
+.edu-card {
+  border:1px solid var(--border);
+  padding:44px 40px;
+  position:relative;overflow:hidden;
+  background:var(--surface);
+  clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+  transition:border-color .3s,background .3s;
+}
+.edu-card:hover { border-color:var(--border2);background:var(--surface2); }
+.edu-card::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan) 50%,transparent);
+}
+.edu-degree {
+  font-family:var(--font-display);font-size:44px;font-weight:900;
+  letter-spacing:-0.02em;
+  color:transparent;-webkit-text-stroke:1.5px var(--cyan);
+  margin-bottom:16px;
+  text-shadow:0 0 40px var(--cyan-glow);
+}
+.edu-school { font-size:15px;font-weight:300;color:var(--muted);margin-bottom:20px;line-height:1.5; }
+.edu-year {
+  font-family:var(--font-mono);font-size:11px;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--bg);background:var(--cyan);
+  display:inline-block;padding:6px 14px;
+}
+
+/* ── CONTACT ── */
+.contact-section {
+  padding:140px 52px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.contact-section::before {
+  content:'';position:absolute;
+  width:800px;height:800px;
+  background:radial-gradient(circle,rgba(0,210,255,0.07) 0%,transparent 60%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.contact-section::after {
+  content:'';position:absolute;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,45,120,0.05) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.contact-eyebrow {
+  font-family:var(--font-mono);font-size:11px;
+  letter-spacing:0.2em;color:var(--cyan);text-transform:uppercase;
+  margin-bottom:24px;position:relative;z-index:2;
+}
+.contact-big {
+  font-family:var(--font-display);
+  font-size:clamp(56px,10vw,140px);
+  font-weight:900;line-height:0.88;
+  letter-spacing:-0.04em;
+  margin-bottom:60px;position:relative;z-index:2;
+}
+.contact-big .outline { color:transparent;-webkit-text-stroke:1.5px var(--white);display:block; }
+.contact-big .solid { color:var(--cyan);display:block;text-shadow:0 0 60px var(--cyan-glow); }
+.contact-email-wrap { position:relative;z-index:2; }
+.contact-email {
+  display:inline-flex;align-items:center;gap:16px;
+  font-family:var(--font-display);font-size:14px;font-weight:600;
+  letter-spacing:0.08em;
+  color:var(--white);text-decoration:none;
+  padding:20px 48px;
+  border:1px solid var(--border2);
+  background:var(--surface);
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.contact-email::before {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cyan-dim),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.contact-email:hover { border-color:var(--cyan);box-shadow:0 0 40px var(--cyan-glow);transform:translateY(-3px); }
+.contact-email:hover::before { opacity:1; }
+.contact-arrow {
+  width:28px;height:28px;
+  border:1px solid var(--cyan);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--cyan);
+  clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%);
+  transition:background .3s;
+}
+.contact-email:hover .contact-arrow { background:var(--cyan);color:var(--bg); }
+.contact-phone {
+  margin-top:20px;position:relative;z-index:2;
+  font-family:var(--font-mono);font-size:13px;color:var(--muted);letter-spacing:0.08em;
+}
+
+/* ── FOOTER ── */
+footer {
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:28px 52px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+footer span {
+  font-family:var(--font-mono);font-size:11px;
+  color:rgba(232,244,248,0.25);letter-spacing:0.08em;
+}
+.foot-right { display:flex;gap:28px; }
+.foot-right span { color:var(--cyan);opacity:0.4; }
+
+/* ── REVEAL ── */
+.reveal { opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease; }
+.reveal.in { opacity:1;transform:translateY(0); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border2);border-radius:2px; }
+::-webkit-scrollbar-thumb:hover { background:var(--cyan); }
+
+/* ── MOBILE ── */
+@media (max-width:900px) {
+  nav { padding:18px 24px; }
+  .nav-links { display:none; }
+  .hero { padding:0 24px; }
+  .hero-hud { display:none; }
+  section, .edu-section { padding:80px 24px; }
+  .about-grid { grid-template-columns:1fr; gap:40px; }
+  .skills-grid { grid-template-columns:1fr; }
+  .edu-grid { grid-template-columns:1fr; }
+  .exp-row { grid-template-columns:1fr; gap:12px; }
+  footer { flex-direction:column;gap:12px;padding:24px;text-align:center; }
+  .foot-right { display:none; }
+  .contact-section { padding:100px 24px; }
+  .terminal-strip { padding:14px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AB.EXE</a>
+  <div class="nav-links">
+    <a href="#about" data-num="01">About</a>
+    <a href="#experience" data-num="02">Work</a>
+    <a href="#skills" data-num="03">Skills</a>
+    <a href="#contact" data-num="04">Contact</a>
+  </div>
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    Available · Delhi IN
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      Project Manager · Growth Operations · Strategic Programs
+    </div>
+
+    <h1 class="hero-name">
+      <span class="line1">Aarushi</span>
+      <span class="line2">Bajpai</span>
+    </h1>
+
+    <div class="hero-title">Senior Brand & Growth Associate — PhysicsWallah</div>
+
+    <p class="hero-desc">
+      Growth operations professional leading cross-functional programs that turn market intelligence into scalable execution. 4+ years in EdTech. MBA from NMIMS.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Initialize Contact</a>
+      <a href="#experience" class="btn-secondary">View Work Log</a>
+    </div>
+  </div>
+
+  <div class="hero-hud">
+    <div class="hud-card">
+      <div class="hud-label">// Experience</div>
+      <div class="hud-value"><span>4</span>+</div>
+      <div class="hud-sub">Years in Growth Ops</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label">// Sector</div>
+      <div class="hud-value"><span>Ed</span>Tech</div>
+      <div class="hud-sub">India's top platform</div>
+    </div>
+    <div class="hud-card">
+      <div class="hud-label">// MBA</div>
+      <div class="hud-value"><span>NMIMS</span></div>
+      <div class="hud-sub">Class of 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL STRIP -->
+<div class="terminal-strip">
+  <div class="term-prompt">aarushi@portfolio:~$</div>
+  <div class="term-scroll">
+    <span class="term-text">
+      &nbsp;&nbsp;[SKILLS] Project Planning · Cross-Functional Coordination · Stakeholder Management · Growth Strategy · Campaign Management · Market Analysis · Funnel Optimization · Data Analytics · AI-Assisted Research · Performance Metrics · Business Intelligence · Expansion Strategy &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SKILLS] Project Planning · Cross-Functional Coordination · Stakeholder Management · Growth Strategy · Campaign Management · Market Analysis · Funnel Optimization · Data Analytics · AI-Assisted Research · Performance Metrics · Business Intelligence · Expansion Strategy
+    </span>
+  </div>
+  <span class="term-cursor"></span>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="s-label"><span>//</span> 01. About</div>
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="about-quote">
+        I turn <em>market chaos</em> into structured growth — where data meets <em>decisive action</em>.
+      </div>
+    </div>
+    <div class="about-body reveal">
+      <p>Project and growth operations professional with a track record of leading cross-functional programs in India's fastest-growing EdTech sector. Currently driving brand and growth initiatives at PhysicsWallah.</p>
+      <p>I bridge the gap between marketing intelligence, operational execution, and leadership decision-making — ensuring every campaign, every expansion initiative, and every program is backed by data and delivered on time.</p>
+      <div class="chip-row">
+        <span class="chip">EdTech</span>
+        <span class="chip">Growth Ops</span>
+        <span class="chip">Funnel Optimization</span>
+        <span class="chip">Cross-Functional PM</span>
+        <span class="chip">Market Intelligence</span>
+        <span class="chip">Brand Strategy</span>
+        <span class="chip">AI-Assisted Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="s-label"><span>//</span> 02. Work Log</div>
+  <h2 class="s-title">Where I've <em>operated</em></h2>
+
+  <div class="exp-list">
+    <div class="exp-row reveal">
+      <div class="exp-num">01</div>
+      <div class="exp-content">
+        <div class="exp-header">
+          <div class="exp-co">PhysicsWallah</div>
+          <div class="exp-period">2021 — Present</div>
+        </div>
+        <div class="exp-role-title">// Senior Brand & Growth Associate</div>
+        <ul class="exp-pts">
+          <li>Led planning and execution of offline center growth initiatives — coordinating campaigns, outreach, and operations across multiple stakeholders.</li>
+          <li>Managed multi-channel marketing campaigns aligned with enrollment objectives and regional market positioning.</li>
+          <li>Built structured reporting frameworks analyzing walk-ins, inquiry trends, and conversion patterns to optimize campaign performance and budget allocation.</li>
+          <li>Developed performance dashboards tracking funnel metrics and campaign outcomes to improve planning and execution efficiency.</li>
+          <li>Conducted detailed market, demographic, and competitor analysis to identify high-potential locations and design region-specific growth strategies.</li>
+          <li>Presented performance insights and program updates to leadership, directly influencing decisions on growth and outreach initiatives.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag-pill">Growth Strategy</span>
+          <span class="exp-tag-pill">Stakeholder Mgmt</span>
+          <span class="exp-tag-pill">Data Analytics</span>
+          <span class="exp-tag-pill">Campaign Mgmt</span>
+          <span class="exp-tag-pill">Offline Expansion</span>
+          <span class="exp-tag-pill">Dashboard Reporting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-row reveal">
+      <div class="exp-num">02</div>
+      <div class="exp-content">
+        <div class="exp-header">
+          <div class="exp-co">Perfarmers Global</div>
+          <div class="exp-period">2020 — 2021</div>
+        </div>
+        <div class="exp-role-title">// Digital Marketing & Business Analyst Executive</div>
+        <ul class="exp-pts">
+          <li>Executed digital outreach campaigns supporting international client acquisition and export market expansion.</li>
+          <li>Conducted market research and competitor analysis to identify pricing benchmarks and demand opportunities.</li>
+          <li>Maintained lead tracking and performance monitoring systems supporting sales forecasting and planning.</li>
+          <li>Coordinated with sales, logistics, and operations teams to align marketing initiatives with revenue objectives.</li>
+          <li>Prepared performance reports and market insights for leadership decision-making.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag-pill">Digital Marketing</span>
+          <span class="exp-tag-pill">Business Analysis</span>
+          <span class="exp-tag-pill">Market Research</span>
+          <span class="exp-tag-pill">Lead Generation</span>
+          <span class="exp-tag-pill">Reporting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="s-label"><span>//</span> 03. Capabilities</div>
+  <h2 class="s-title">Core <em>modules</em></h2>
+
+  <div class="skills-grid">
+    <div class="skill-panel reveal">
+      <span class="skill-icon">⬡</span>
+      <div class="skill-head">Project & Program<br>Management</div>
+      <ul class="skill-items">
+        <li>Project Planning & Execution</li>
+        <li>Cross-Functional Coordination</li>
+        <li>Stakeholder Management</li>
+        <li>Program Reporting & Tracking</li>
+      </ul>
+    </div>
+    <div class="skill-panel reveal">
+      <span class="skill-icon">↗</span>
+      <div class="skill-head">Growth &<br>Strategy</div>
+      <ul class="skill-items">
+        <li>Growth Strategy Development</li>
+        <li>Marketing Campaign Management</li>
+        <li>Market & Competitor Analysis</li>
+        <li>Funnel Optimization</li>
+      </ul>
+    </div>
+    <div class="skill-panel reveal">
+      <span class="skill-icon">◈</span>
+      <div class="skill-head">Data &<br>Analytics</div>
+      <ul class="skill-items">
+        <li>Performance Metrics Analysis</li>
+        <li>Business & Market Insights</li>
+        <li>Data-Driven Decision Support</li>
+        <li>AI-Assisted Reporting & Research</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section">
+  <div class="s-label"><span>//</span> 04. Education</div>
+  <h2 class="s-title">Academic <em>credentials</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-degree">MBA</div>
+      <div class="edu-school">Narsee Monjee Institute of Management Studies</div>
+      <div class="edu-year">2024</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-degree">BBA</div>
+      <div class="edu-school">Guru Gobind Singh Indraprastha University</div>
+      <div class="edu-year">2021</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-eyebrow">// Initiate connection</div>
+  <div class="contact-big reveal">
+    <span class="outline">Let's</span>
+    <span class="solid">Work.</span>
+  </div>
+  <div class="contact-email-wrap reveal">
+    <a href="mailto:aarushibajpaidelhi789@gmail.com" class="contact-email">
+      aarushibajpaidelhi789@gmail.com
+      <span class="contact-arrow">↗</span>
+    </a>
+    <div class="contact-phone">+91 9205828721</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 · AARUSHI BAJPAI</span>
+  <div class="foot-right">
+    <span>BUILT FOR IMPACT</span>
+    <span>PM · GROWTH · STRATEGY</span>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 60);
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('big'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('big'));
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 100);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
